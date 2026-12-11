@@ -8,7 +8,7 @@
 @media(max-width:760px){.grid{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}.status{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <section id="login" class="login"><div class="eyebrow">TALKS LIVE · LIDERANÇA</div><h1>Painel de controle</h1><p style="color:#999">Digite a chave privada da liderança.</p><input id="code" type="password" placeholder="Chave de acesso"><button id="enter" class="btn">Entrar</button><div id="loginErr" style="color:#ff6b6b;margin-top:12px"></div></section>
-<main id="app" class="wrap hidden"><div class="header"><div><div class="brand">TALKS <b>26</b></div><h1>Talks Live</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="./live.html" target="_blank" style="text-decoration:none">Abrir telão</a><a class="btn dark" href="./" target="_blank" style="text-decoration:none">Abrir votação</a><button id="refresh" class="btn dark">Atualizar</button></div></div><section id="status" class="status"></section><div id="grid" class="grid"></div></main>
+<main id="app" class="wrap hidden"><div class="header"><div><div class="brand">TALKS <b>26</b></div><h1>Talks Live</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="./live.html" target="_blank" style="text-decoration:none">Abrir telão</a><a class="btn dark" href="./?teste=1" target="_blank" style="text-decoration:none">Abrir votação</a><button id="refresh" class="btn dark">Atualizar</button></div></div><section id="status" class="status"></section><div id="grid" class="grid"></div></main>
 <script>
 const API="https://tckvsahmrdfdjegzexoz.supabase.co/functions/v1/talks-live-api";
 let code=sessionStorage.getItem("talks26_admin")||"";
