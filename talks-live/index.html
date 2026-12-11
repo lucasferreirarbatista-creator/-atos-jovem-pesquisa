@@ -21,9 +21,9 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function hold(){card.innerHTML='<div class="hold"><div class="eyebrow">TALKS LIVE</div><h1>A conversa começa já.</h1><p>Mantenha esta página aberta. Quando uma pergunta for ativada, ela aparece aqui.</p></div>'}
 function done(){card.innerHTML='<div class="hold"><div class="success">✓</div><h1>Resposta registrada.</h1><p>Continue por aqui. A próxima pergunta aparece automaticamente.</p></div>'}
 function render(q){currentQ=q;if(!q){hold();return}currentId=q.id;
-let body='<div class="axis">'+esc(q.axis_name)+'</div><h1>'+esc(q.title)+'</h1><form id="f">';
+let body='<div class="axis">'+esc(q.axis_name)+'</div><h1>'+esc(q.title)+'</h1>'+(q.helper_text?'<p style="color:#bdbdc5;line-height:1.45;margin:-10px 0 22px">'+esc(q.helper_text)+'</p>':'')+'<form id="f">';
 if(q.type==="choice"){for(const o of (q.options||[]))body+='<button type="button" class="option" data-value="'+esc(o)+'">'+esc(o)+'</button>';body+='<input type="hidden" name="answer" id="choiceAnswer">'}
-else if(q.type==="open"){body+='<textarea class="input" name="answer" maxlength="300" placeholder="Responda com suas palavras..." required></textarea>'}
+else if(q.type==="open"){body+='<textarea class="input" name="answer" maxlength="'+(q.max_length||300)+'" placeholder="Responda com suas palavras..." required></textarea>'}
 else if(q.type==="number"){body+='<input class="input" name="answer" type="number" min="0" max="100000" inputmode="numeric" placeholder="Digite um número" required>'}
 else if(q.type==="dual_number"){body+='<div class="labels"><label><span>Oração — média de minutos por dia</span><input class="input" name="prayer" type="number" min="0" max="1440" required></label><label><span>Leitura bíblica — média de minutos por dia</span><input class="input" name="bible" type="number" min="0" max="1440" required></label></div>'}
 body+='<button class="btn" id="send">Enviar anonimamente</button><div class="small">Nenhum nome ou e-mail é solicitado.</div></form>';card.innerHTML=body;
