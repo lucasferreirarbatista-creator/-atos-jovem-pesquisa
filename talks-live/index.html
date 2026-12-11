@@ -2,7 +2,7 @@
 :root{--bg:#000;--fg:#fff;--violet:#7D51FE;--lime:#AAFF00;--muted:#9a9a9f;--panel:#111115;--line:#29292f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}button,input,textarea{font:inherit}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:900}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 0%,rgba(125,81,254,.24),transparent 28rem)}
-.shell{width:min(100% - 18px,680px);min-height:100vh;margin:auto;padding:16px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.logo{width:150px;max-width:42vw;height:auto;display:block;filter:invert(1) hue-rotate(180deg);background:#000}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;color:#ccc}
+.shell{width:min(100% - 18px,680px);min-height:100vh;margin:auto;padding:16px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.logo{width:150px;max-width:42vw;height:auto;display:block;}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;color:#ccc}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:26px 20px;min-height:62vh;display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 100px #000}
 .axis{font-size:12px;font-weight:900;color:var(--lime);text-transform:uppercase;letter-spacing:.13em;margin-bottom:15px}h1{font-size:clamp(34px,9vw,58px);line-height:.98;letter-spacing:-.055em;margin:0 0 26px}
 .option{display:block;width:100%;text-align:left;margin:10px 0;background:#17171c;border:1px solid #313138;color:#fff;padding:17px;border-radius:15px;font-weight:800}.option.selected{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);color:var(--lime)}
@@ -10,11 +10,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 textarea.input{min-height:140px;resize:vertical}.labels{display:grid;gap:14px}.labels label span{display:block;font-size:13px;color:#bbb;margin-bottom:7px}
 .btn{width:100%;margin-top:22px;border:0;border-radius:15px;min-height:58px;background:var(--lime);color:#000;font-weight:950}.btn:disabled{opacity:.45}.hidden{display:none!important}
 .hold{text-align:center}.hold h1{max-width:11ch;margin:0 auto 15px}.hold p{color:#aaa;line-height:1.5}.success{font-size:64px;color:var(--lime);font-weight:1000}.small{color:#888;font-size:12px;margin-top:15px}
-</style></head><body><main class="shell"><div class="top"><img class="logo" src="./logo-talks26-oficial.webp?v=4" alt="TALKS 26"><div class="pill">LIVE</div></div>
+</style></head><body><main class="shell"><div class="top"><img class="logo" src="./logo-talks26-v6.webp?v=6" alt="TALKS 26"><div class="pill">LIVE</div></div>
 <section id="card" class="card"><div class="hold"><div class="eyebrow">TALKS LIVE</div><h1>A conversa começa já.</h1><p>Mantenha esta página aberta. Quando uma pergunta for ativada, ela aparece aqui.</p></div></section></main>
 <script>
 const API="https://tckvsahmrdfdjegzexoz.supabase.co/functions/v1/talks-live-api";
-const deviceKey="talks26_live_device";let device=localStorage.getItem(deviceKey);if(!device){device=crypto.randomUUID();localStorage.setItem(deviceKey,device)}
+const testMode=new URLSearchParams(location.search).get("teste")==="1";const deviceKey="talks26_live_device";let device=testMode?crypto.randomUUID():localStorage.getItem(deviceKey);if(!device){device=crypto.randomUUID();localStorage.setItem(deviceKey,device)}
 let currentId=null,currentQ=null;
 const card=document.querySelector("#card");
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
