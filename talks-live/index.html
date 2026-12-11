@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Talks Live</title><style>
+:root{--bg:#000;--fg:#fff;--violet:#7D51FE;--lime:#AAFF00;--muted:#9a9a9f;--panel:#111115;--line:#29292f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}button,input,textarea{font:inherit}
+.brand{font-weight:950;letter-spacing:-.06em;font-size:24px}.brand b{color:var(--lime)}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:900}
+
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 0%,rgba(125,81,254,.24),transparent 28rem)}
+.shell{width:min(100% - 18px,680px);min-height:100vh;margin:auto;padding:18px 0 30px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;color:#ccc}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:26px 20px;min-height:62vh;display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 100px #000}
+.axis{font-size:12px;font-weight:900;color:var(--lime);text-transform:uppercase;letter-spacing:.13em;margin-bottom:15px}h1{font-size:clamp(34px,9vw,58px);line-height:.98;letter-spacing:-.055em;margin:0 0 26px}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#17171c;border:1px solid #313138;color:#fff;padding:17px;border-radius:15px;font-weight:800}.option.selected{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);color:var(--lime)}
+.input{width:100%;background:#17171c;color:#fff;border:1px solid #313138;border-radius:15px;padding:16px;font-size:18px;outline:none}.input:focus{border-color:var(--violet)}
+textarea.input{min-height:140px;resize:vertical}.labels{display:grid;gap:14px}.labels label span{display:block;font-size:13px;color:#bbb;margin-bottom:7px}
+.btn{width:100%;margin-top:22px;border:0;border-radius:15px;min-height:58px;background:var(--lime);color:#000;font-weight:950}.btn:disabled{opacity:.45}.hidden{display:none!important}
+.hold{text-align:center}.hold h1{max-width:11ch;margin:0 auto 15px}.hold p{color:#aaa;line-height:1.5}.success{font-size:64px;color:var(--lime);font-weight:1000}.small{color:#888;font-size:12px;margin-top:15px}
+</style></head><body><main class="shell"><div class="top"><div class="brand">TALKS <b>26</b></div><div class="pill">LIVE</div></div>
+<section id="card" class="card"><div class="hold"><div class="eyebrow">TALKS LIVE</div><h1>A conversa começa já.</h1><p>Mantenha esta página aberta. Quando uma pergunta for ativada, ela aparece aqui.</p></div></section></main>
+<script>
+const API="https://tckvsahmrdfdjegzexoz.supabase.co/functions/v1/talks-live-api";
+const deviceKey="talks26_live_device";let device=localStorage.getItem(deviceKey);if(!device){device=crypto.randomUUID();localStorage.setItem(deviceKey,device)}
+let currentId=null,submitted=new Set(JSON.parse(localStorage.getItem("talks26_submitted")||"[]")),currentQ=null;
+const card=document.querySelector("#card");
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function hold(){card.innerHTML='<div class="hold"><div class="eyebrow">TALKS LIVE</div><h1>A conversa começa já.</h1><p>Mantenha esta página aberta. Quando uma pergunta for ativada, ela aparece aqui.</p></div>'}
+function done(){card.innerHTML='<div class="hold"><div class="success">✓</div><h1>Resposta registrada.</h1><p>Continue por aqui. A próxima pergunta aparece automaticamente.</p></div>'}
+function render(q){currentQ=q;if(!q){hold();return}currentId=q.id;if(submitted.has(q.id)){done();return}
+let body='<div class="axis">'+esc(q.axis_name)+'</div><h1>'+esc(q.title)+'</h1><form id="f">';
+if(q.type==="choice"){for(const o of (q.options||[]))body+='<button type="button" class="option" data-value="'+esc(o)+'">'+esc(o)+'</button>';body+='<input type="hidden" name="answer" id="choiceAnswer">'}
+else if(q.type==="open"){body+='<textarea class="input" name="answer" maxlength="300" placeholder="Responda com suas palavras..." required></textarea>'}
+else if(q.type==="number"){body+='<input class="input" name="answer" type="number" min="0" max="100000" inputmode="numeric" placeholder="Digite um número" required>'}
+else if(q.type==="dual_number"){body+='<div class="labels"><label><span>Oração — média de minutos por dia</span><input class="input" name="prayer" type="number" min="0" max="1440" required></label><label><span>Leitura bíblica — média de minutos por dia</span><input class="input" name="bible" type="number" min="0" max="1440" required></label></div>'}
+body+='<button class="btn" id="send">Enviar anonimamente</button><div class="small">Nenhum nome ou e-mail é solicitado.</div></form>';card.innerHTML=body;
+if(q.type==="choice"){let selected=null;document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selected=b.dataset.value;document.querySelector("#choiceAnswer").value=selected})}
+document.querySelector("#f").onsubmit=submit}
+async function submit(e){e.preventDefault();const fd=new FormData(e.target);let answer;if(currentQ.type==="dual_number")answer={prayer:Number(fd.get("prayer")),bible:Number(fd.get("bible"))};else answer=String(fd.get("answer")||"").trim();if(!answer||(typeof answer==="string"&&!answer))return;const btn=document.querySelector("#send");btn.disabled=true;btn.textContent="Enviando…";try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"submit",question_id:currentQ.id,device_id:device,answer})});if(!r.ok)throw 0;submitted.add(currentQ.id);localStorage.setItem("talks26_submitted",JSON.stringify([...submitted]));done()}catch{btn.disabled=false;btn.textContent="Tentar novamente"}}
+async function sync(){try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"state"})});if(!r.ok)return;const d=await r.json();const q=d.question||null;if((q?.id||null)!==currentId){currentId=q?.id||null;render(q)}}catch{}}
+sync();setInterval(sync,2500);
+</script></body></html>
