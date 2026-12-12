@@ -1,64 +1,55 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000"><title>Talks Live — Admin</title><style>
 :root{--violet:#7D51FE;--lime:#AAFF00;--panel:#111115;--line:#29292f;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff}button,input,textarea{font:inherit}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:900}.logo{width:92px;max-width:28vw;height:auto;display:block}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff}button,input,textarea{font:inherit}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);font-weight:900}
 .wrap{width:min(1180px,100% - 24px);margin:auto;padding:28px 0 80px}.header{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:28px}.header h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.06em;margin:5px 0}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:900;background:var(--lime);color:#000;cursor:pointer}.btn.dark{background:#19191e;color:#fff;border:1px solid #333}.btn.violet{background:var(--violet);color:#fff}.btn.danger{background:#271315;color:#ff8d96;border:1px solid #5d292e}.hidden{display:none!important}
-.login{width:min(520px,100%);margin:10vh auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}.login .logo{margin-bottom:18px}.login input{width:100%;margin:14px 0;background:#17171c;color:#fff;border:1px solid #333;padding:15px;border-radius:12px}
-.status{background:#0f0f12;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.status strong{color:var(--lime)}
+.login{width:min(520px,100%);margin:10vh auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}.login input{width:100%;margin:14px 0;background:#17171c;color:#fff;border:1px solid #333;padding:15px;border-radius:12px}
+.status{background:#0f0f12;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:28px;display:flex;justify-content:space-between;gap:12px;align-items:center}.status strong{color:var(--lime)}
 .toast{display:none;margin-bottom:18px;padding:13px 15px;border-radius:13px;background:#12230b;border:1px solid #365b22;color:#caff9c;font-weight:800}.toast.error{background:#2c1114;border-color:#6c2b31;color:#ff9aa2}.toast.show{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.spotlightBox{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.spotlightList{max-height:320px;overflow:auto;display:grid;gap:8px;padding-right:4px}.spotlightRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#17171c;border:1px solid #2d2d34;border-radius:12px;padding:10px 12px}.spotlightText{font-size:13px;line-height:1.35;color:#eee;overflow-wrap:anywhere}.spotlightRow .btn{font-size:11px;padding:9px 11px;white-space:nowrap}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.axis{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.card h2{font-size:24px;line-height:1.08;margin:9px 0 15px}.meta{font-size:12px;color:#999}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.actions button{font-size:12px}.edit{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.edit input,.edit textarea{width:100%;background:#17171c;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0}.edit textarea{min-height:90px}.result{margin-top:14px;color:#ccc;font-size:13px;line-height:1.5}.result b{color:var(--lime)}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}.status{align-items:flex-start;flex-direction:column}}
+.sessions{display:grid;gap:36px}.session{border-top:1px solid #24242a;padding-top:20px}.sessionHead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}.sessionHead h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.spotlightBox{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.spotlightList{max-height:320px;overflow:auto;display:grid;gap:8px;padding-right:4px}.spotlightRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#17171c;border:1px solid #2d2d34;border-radius:12px;padding:10px 12px}.spotlightText{font-size:13px;line-height:1.35;color:#eee;overflow-wrap:anywhere}.spotlightRow .btn{font-size:11px;padding:9px 11px;white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.axis{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.card h3{font-size:24px;line-height:1.08;margin:9px 0 15px}.meta{font-size:12px;color:#999}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.actions button{font-size:12px}.edit{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.edit input,.edit textarea{width:100%;background:#17171c;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0}.edit textarea{min-height:90px}.result{margin-top:14px;color:#ccc;font-size:13px;line-height:1.5}.result b{color:var(--lime)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.header,.status,.sessionHead{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <section id="login" class="login"><div class="eyebrow">TALKS LIVE · LIDERANÇA</div><h1>Painel de controle</h1><p style="color:#999">Digite a chave privada da liderança.</p><input id="code" type="password" placeholder="Chave de acesso"><button id="enter" class="btn">Entrar</button><div id="loginErr" style="color:#ff6b6b;margin-top:12px"></div></section>
-<main id="app" class="wrap hidden"><div class="header"><div><h1>Talks Live</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="./live.html" target="talksLiveWindow" style="text-decoration:none">Abrir telão</a><a class="btn dark" href="./?teste=1" target="_blank" style="text-decoration:none">Abrir votação</a><button id="refresh" class="btn dark">Atualizar</button></div></div><div id="toast" class="toast"></div><section id="status" class="status"></section><div id="grid" class="grid"></div></main>
+<main id="app" class="wrap hidden"><div class="header"><div><h1>Talks Live</h1></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn dark" href="./live.html" target="talksLiveWindow" style="text-decoration:none">Abrir telão</a><a class="btn dark" href="./?teste=1" target="_blank" style="text-decoration:none">Abrir votação teste</a><button id="refresh" class="btn dark">Atualizar</button></div></div><div id="toast" class="toast"></div><section id="status" class="status"></section><div id="sessions" class="sessions"></div></main>
 <script>
 const API="https://tckvsahmrdfdjegzexoz.supabase.co/functions/v1/talks-live-api";let code=sessionStorage.getItem("talks26_admin")||"";
-const login=document.querySelector("#login"),app=document.querySelector("#app"),grid=document.querySelector("#grid"),statusEl=document.querySelector("#status"),toast=document.querySelector("#toast");
+const login=document.querySelector("#login"),app=document.querySelector("#app"),sessions=document.querySelector("#sessions"),statusEl=document.querySelector("#status"),toast=document.querySelector("#toast");
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]})}
 function notice(msg,error=false){toast.textContent=msg;toast.className="toast show"+(error?" error":"");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>toast.className="toast",4500)}
+function brl(n){return new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(Number(n)||0)}
 async function api(action,extra){const body=Object.assign({action:action,code:code},extra||{});const r=await fetch(API,{method:"POST",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
 async function boot(){try{const d=await api("admin_bootstrap");login.classList.add("hidden");app.classList.remove("hidden");render(d)}catch(e){login.classList.remove("hidden");app.classList.add("hidden");document.querySelector("#loginErr").textContent="Chave inválida ou serviço indisponível."}}
+function cardHtml(q){
+  const analyze=q.type==="open"?'<button class="btn violet" onclick="analyze(\''+q.id+'\')">Analisar ranking</button>':'';
+  const spotlight=(q.settings&&q.settings.spotlight_responses)?'<div class="spotlightBox"><div class="eyebrow">RESPOSTAS INDIVIDUAIS</div><div id="s-'+q.id+'" class="spotlightList"><div class="meta">Carregando…</div></div></div>':'';
+  const codeLabel=q.settings&&q.settings.code?esc(q.settings.code)+' · ':'';
+  return '<article class="card"><div class="axis">'+codeLabel+esc(q.type)+'</div><h3>'+esc(q.title)+'</h3><div class="meta">'+q.response_count+' respostas</div><div class="actions"><button class="btn" onclick="activate(\''+q.id+'\')">Ativar pergunta</button><button class="btn dark" onclick="results(\''+q.id+'\')">Ver resultado</button>'+analyze+'<button class="btn dark" onclick="publishQ(\''+q.id+'\')">Publicar no telão</button><button class="btn danger" onclick="resetQ(\''+q.id+'\')">Limpar teste</button></div><details class="edit"><summary>Editar pergunta</summary><input id="t-'+q.id+'" value="'+esc(q.title)+'"><textarea id="o-'+q.id+'" placeholder="Uma opção por linha">'+esc((q.options||[]).join("\n"))+'</textarea><button class="btn dark" onclick="saveQ(\''+q.id+'\')">Salvar edição</button></details><div id="r-'+q.id+'" class="result"></div>'+spotlight+'</article>';
+}
 function render(d){
   const s=d.state||{};
-  statusEl.innerHTML='<div><div class="eyebrow">ESTADO ATUAL</div><div style="margin-top:5px"><strong>'+esc(s.mode||"holding")+'</strong> · '+esc(s.active_title||"nenhuma pergunta ativa")+'</div></div><button class="btn dark" onclick="holding()">Tela de espera</button>';
-  grid.innerHTML=(d.questions||[]).map(function(q){
-    const analyze=q.type==="open"?'<button class="btn violet" onclick="analyze(\''+q.id+'\')">Analisar ranking</button>':'';
-    const spotlight=(q.settings&&q.settings.spotlight_responses)
-      ? '<div class="spotlightBox"><div class="eyebrow">RESPOSTAS INDIVIDUAIS</div><div id="s-'+q.id+'" class="spotlightList"><div class="meta">Carregando…</div></div></div>'
-      : '';
-    return '<article class="card"><div class="axis">'+esc(q.axis_name)+'</div><h2>'+esc(q.title)+'</h2><div class="meta">'+esc(q.type)+' · '+q.response_count+' respostas</div><div class="actions"><button class="btn" onclick="activate(\''+q.id+'\')">Ativar pergunta</button><button class="btn dark" onclick="results(\''+q.id+'\')">Ver resultado</button>'+analyze+'<button class="btn dark" onclick="publishQ(\''+q.id+'\')">Publicar no telão</button><button class="btn danger" onclick="resetQ(\''+q.id+'\')">Limpar teste</button></div><details class="edit"><summary>Editar pergunta</summary><input id="t-'+q.id+'" value="'+esc(q.title)+'"><textarea id="o-'+q.id+'" placeholder="Uma opção por linha">'+esc((q.options||[]).join("\n"))+'</textarea><button class="btn dark" onclick="saveQ(\''+q.id+'\')">Salvar edição</button></details><div id="r-'+q.id+'" class="result"></div>'+spotlight+'</article>';
-  }).join("");
-  (d.questions||[]).filter(function(q){return q.settings&&q.settings.spotlight_responses}).forEach(function(q){loadSpotlights(q.id)});
+  statusEl.innerHTML='<div><div class="eyebrow">ESTADO ATUAL</div><div style="margin-top:5px"><strong>'+esc(s.mode||"holding")+'</strong> · '+esc(s.active_title||"nenhuma pergunta ativa")+'</div></div><button class="btn dark" onclick="holding()">Encerrar / tela de espera</button>';
+  const groups=[];
+  (d.questions||[]).forEach(function(q){let g=groups.find(x=>x.name===q.axis_name);if(!g){g={name:q.axis_name,items:[]};groups.push(g)}g.items.push(q)});
+  sessions.innerHTML=groups.map(function(g){return '<section class="session"><div class="sessionHead"><div><div class="eyebrow">SESSÃO</div><h2>'+esc(g.name)+'</h2></div><div class="meta">'+g.items.length+' pergunta'+(g.items.length===1?'':'s')+'</div></div><div class="grid">'+g.items.map(cardHtml).join("")+'</div></section>'}).join("");
+  (d.questions||[]).filter(q=>q.settings&&q.settings.spotlight_responses).forEach(q=>loadSpotlights(q.id));
 }
 window.activate=async function(id){try{await api("activate",{question_id:id});notice("Pergunta ativada para os celulares.");await boot()}catch(e){notice("Não foi possível ativar a pergunta.",true)}};
 window.holding=async function(){try{await api("holding");notice("Telão voltou para a tela de espera.");await boot()}catch(e){notice("Falha ao atualizar o telão.",true)}};
 window.results=async function(id){try{const d=await api("results",{question_id:id});document.querySelector("#r-"+id).innerHTML=formatResult(d.result)}catch(e){notice("Falha ao calcular o resultado.",true)}};
 window.analyze=async function(id){try{const d=await api("analyze",{question_id:id});document.querySelector("#r-"+id).innerHTML=formatResult(d.result)}catch(e){notice("Falha ao analisar as respostas.",true)}};
-window.loadSpotlights=async function(id){
-  try{
-    const d=await api("open_responses",{question_id:id});
-    const el=document.querySelector("#s-"+id);
-    if(!el)return;
-    el.innerHTML=(d.rows||[]).length
-      ? (d.rows||[]).map(function(r){
-          return '<div class="spotlightRow"><div class="spotlightText">'+esc(r.text)+'</div><button class="btn dark" onclick="publishResponse(\''+id+'\',\''+r.id+'\')">Publicar no telão</button></div>';
-        }).join("")
-      : '<div class="meta">Ainda sem respostas.</div>';
-  }catch(e){
-    const el=document.querySelector("#s-"+id);
-    if(el)el.innerHTML='<div class="meta">Não foi possível carregar as respostas.</div>';
-  }
-};
-window.publishResponse=async function(id,responseId){
-  try{
-    await api("publish_response",{question_id:id,response_id:responseId});
-    notice("Resposta publicada no telão ✓");
-  }catch(e){
-    notice("Não foi possível publicar essa resposta.",true);
-  }
-};
-window.publishQ=async function(id){try{notice("Publicando no telão…");const d=await api("publish",{question_id:id});const check=await api("public_snapshot");if(check?.snapshot?.mode!=="results"||check?.snapshot?.question_id!==id)throw new Error("snapshot_not_confirmed");notice("Publicado no telão ✓");await boot();}catch(e){notice("A publicação não foi confirmada no Live.",true)}};
+window.loadSpotlights=async function(id){try{const d=await api("open_responses",{question_id:id});const el=document.querySelector("#s-"+id);if(!el)return;el.innerHTML=(d.rows||[]).length?(d.rows||[]).map(r=>'<div class="spotlightRow"><div class="spotlightText">'+esc(r.text)+'</div><button class="btn dark" onclick="publishResponse(\''+id+'\',\''+r.id+'\')">Publicar no telão</button></div>').join(""):'<div class="meta">Ainda sem respostas.</div>'}catch(e){const el=document.querySelector("#s-"+id);if(el)el.innerHTML='<div class="meta">Não foi possível carregar as respostas.</div>'}};
+window.publishResponse=async function(id,responseId){try{await api("publish_response",{question_id:id,response_id:responseId});notice("Resposta publicada no telão ✓")}catch(e){notice("Não foi possível publicar essa resposta.",true)}};
+window.publishQ=async function(id){try{notice("Publicando no telão…");await api("publish",{question_id:id});const check=await api("public_snapshot");if(check?.snapshot?.mode!=="results"||check?.snapshot?.question_id!==id)throw new Error("snapshot_not_confirmed");notice("Publicado no telão ✓");await boot()}catch(e){notice("A publicação não foi confirmada no Live.",true)}};
 window.resetQ=async function(id){if(confirm("Limpar todas as respostas de teste desta pergunta?")){try{await api("reset_question",{question_id:id});notice("Respostas de teste apagadas.");await boot()}catch(e){notice("Não foi possível limpar os testes.",true)}}};
 window.saveQ=async function(id){const title=document.querySelector("#t-"+id).value.trim(),raw=document.querySelector("#o-"+id).value,options=raw.split(/\n/).map(x=>x.trim()).filter(Boolean);try{await api("update_question",{question_id:id,title,options});notice("Pergunta atualizada.");await boot()}catch(e){notice("Falha ao salvar a pergunta.",true)}};
-function formatResult(r){if(!r)return "Sem dados.";if(r.kind==="ranking")return (r.items||[]).map((x,i)=>(i+1)+". <b>"+esc(x.label)+"</b> — "+x.count+" ("+x.percentage+"%)").join("<br>")+(r.insight?'<br><br>'+esc(r.insight):"");if(r.kind==="average")return (r.items||[]).map(x=>"<b>"+esc(x.label)+"</b>: "+x.value+" min/dia").join("<br>")+"<br>"+(r.total||0)+" respostas";if(r.kind==="number_summary")return "<b>Média:</b> "+r.average+" · <b>Mediana:</b> "+r.median+"<br>Mínimo: "+r.min+" · Máximo: "+r.max+" · "+r.total+" respostas";return esc(JSON.stringify(r))}
+function formatResult(r){
+  if(!r)return "Sem dados.";
+  if(r.kind==="ranking")return (r.items||[]).map((x,i)=>(i+1)+". <b>"+esc(x.label)+"</b> — "+x.count+" ("+x.percentage+"%)").join("<br>")+(r.insight?'<br><br>'+esc(r.insight):"");
+  if(r.kind==="average")return (r.items||[]).map(x=>"<b>"+esc(x.label)+"</b>: "+x.value+" min/dia").join("<br>")+"<br>"+(r.total||0)+" respostas";
+  if(r.kind==="number_summary")return "<b>"+esc(r.label||"Média")+"</b>: "+(r.format==="currency"?brl(r.average):r.average)+"<br>"+r.total+" respostas";
+  if(r.kind==="dual_choice")return (r.items||[]).map(item=>"<b>"+esc(item.label)+"</b><br>"+(item.options||[]).map(o=>esc(o.label)+": "+o.percentage+"% ("+o.count+")").join(" · ")).join("<br><br>")+"<br>"+r.total+" respostas";
+  return esc(JSON.stringify(r));
+}
 document.querySelector("#enter").onclick=function(){code=document.querySelector("#code").value.trim();sessionStorage.setItem("talks26_admin",code);boot()};document.querySelector("#refresh").onclick=boot;if(code)boot();
 </script></body></html>
